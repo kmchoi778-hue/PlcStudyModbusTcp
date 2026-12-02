@@ -3,12 +3,14 @@ package com.plcstudy.modbustcp
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -94,6 +96,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        applySystemBarInsets()
 
         panelMaster = findViewById(R.id.panelMaster)
         panelSlave = findViewById(R.id.panelSlave)
@@ -118,6 +121,29 @@ class MainActivity : Activity() {
 
         setupMaster()
         setupSlave()
+    }
+
+    /**
+     * Android 15 이상은 앱 화면이 상태바·내비게이션바 밑까지 그려짐(edge-to-edge).
+     * 제목줄은 상태바 높이만큼, 본문은 내비게이션바·키보드 높이만큼 여백을 더해 가려지지 않게 함.
+     */
+    private fun applySystemBarInsets() {
+        if (Build.VERSION.SDK_INT < 35) return
+        val root = findViewById<View>(R.id.rootLayout)
+        val header = findViewById<View>(R.id.txtHeader)
+        val content = findViewById<View>(R.id.contentRoot)
+        val headerTop = header.paddingTop
+        val padL = content.paddingLeft
+        val padR = content.paddingRight
+        val padB = content.paddingBottom
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            val ime = insets.getInsets(WindowInsets.Type.ime())
+            header.setPadding(header.paddingLeft, headerTop + bars.top, header.paddingRight, header.paddingBottom)
+            content.setPadding(padL + bars.left, content.paddingTop, padR + bars.right, padB + maxOf(bars.bottom, ime.bottom))
+            WindowInsets.CONSUMED
+        }
+        root.requestApplyInsets()
     }
 
     // =====================================================================
