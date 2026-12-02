@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 주고받는 두 화살표 (마스터 ⇄ 슬레이브) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,40 L66,40 L66,34 L78,44 L66,54 L66,48 L30,48 Z" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M78,62 L42,62 L42,56 L30,66 L42,76 L42,70 L78,70 Z" />
+</vector>
