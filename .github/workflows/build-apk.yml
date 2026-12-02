@@ -18,9 +18,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK 준비
-        uses: android-actions/setup-android@v3
-
       - name: Gradle 준비
         uses: gradle/actions/setup-gradle@v4
 
