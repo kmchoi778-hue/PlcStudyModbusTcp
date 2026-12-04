@@ -267,9 +267,22 @@ class MainActivity : Activity() {
                     stopPollWithMessage(if (isBit) "쓰기 값을 1/0 으로 입력하세요" else "쓰기 값을 숫자로 입력하세요 (-32768~65535, 0x 가능)")
                     return
                 }
-                if (fc == 15 && parsed.size > 1968) { stopPollWithMessage("코일은 최대 1968개"); return }
-                if (fc == 16 && parsed.size > 123) { stopPollWithMessage("레지스터는 최대 123개"); return }
-                values = parsed
+                values = if (fc == 15 || fc == 16) {
+                    // 값 1개 → '개수'만큼 같은 값으로 채움 / 값 여러 개 → 개수와 일치해야 함
+                    val n = if (qty >= 1) qty else parsed.size
+                    when {
+                        parsed.size == 1 -> List(n) { parsed[0] }
+                        parsed.size == n -> parsed
+                        else -> {
+                            stopPollWithMessage("쓰기 값 ${parsed.size}개와 개수 ${n}이(가) 다릅니다.\n값을 1개만 넣으면 개수만큼 같은 값으로 씁니다.")
+                            return
+                        }
+                    }
+                } else {
+                    parsed
+                }
+                if (fc == 15 && values.size > 1968) { stopPollWithMessage("코일은 최대 1968개"); return }
+                if (fc == 16 && values.size > 123) { stopPollWithMessage("레지스터는 최대 123개"); return }
             }
         }
 

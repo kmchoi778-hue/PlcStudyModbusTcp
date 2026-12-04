@@ -174,7 +174,7 @@
                 android:id="@+id/edtValues"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="쓰기 값 (쉼표 구분) 예) 100,200,0x1F / 코일: 1,0,1"
+                android:hint="쓰기 값: 1개면 개수만큼 같은 값 / 여러 개는 쉼표 구분"
                 android:inputType="text" />
 
             <LinearLayout
